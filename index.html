@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Urja Living — Premium Indian Essentials</title>
+<meta name="description" content="Trending lifestyle products curated for modern Indian homes. Free pan-India shipping, extra ₹50 off on UPI." />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .line-clamp-1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .line-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+  .anim-fade-up { animation: fadeUp .3s ease-out; }
+  @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+  .skeleton { background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%); background-size: 800px 100%; animation: shimmer 1.5s infinite linear; }
+</style>
+</head>
+<body class="bg-white text-slate-900 antialiased overflow-x-hidden">
+
+<!-- ══════════ ANNOUNCEMENT BAR ══════════ -->
+<div class="bg-slate-900 text-white text-center text-[11px] sm:text-xs md:text-sm py-2 px-4 font-medium">
+  🇮🇳 Free Pan-India Shipping · Extra ₹50 Off on UPI Payments
+</div>
+
+<!-- ══════════ STICKY NAVBAR ══════════ -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-3 md:px-4 py-3 flex items-center justify-between gap-2 md:gap-4">
+    <a href="#" class="text-xl md:text-2xl font-black tracking-tight shrink-0">Urja<span class="text-emerald-600">.</span></a>
+    
+    <div class="flex-1 relative max-w-md mx-2 md:mx-auto">
+      <input id="searchInput" type="text" placeholder="Search products..." oninput="onSearch(this.value)"
+        class="w-full pl-9 pr-3 py-2 rounded-full bg-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+      <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+      </svg>
+    </div>
+
+    <div class="flex items-center gap-1 md:gap-2 shrink-0">
+      <!-- Orders Icon -->
+      <button onclick="openOrdersModal()" class="p-2 rounded-full hover:bg-slate-100 transition text-slate-700" aria-label="My Orders" title="My Orders">
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </button>
+      <!-- Cart Icon -->
+      <button onclick="openCart()" class="relative p-2 rounded-full hover:bg-slate-100 transition text-slate-700" aria-label="Open cart">
+        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <span id="cartCount" class="absolute -top-0.5 -right-0.5 bg-emerald-600 text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 hidden">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="bg-gradient-to-br from-slate-50 via-emerald-50/40 to-amber-50/30 border-b border-slate-100">
+  <div class="max-w-7xl mx-auto px-4 py-12 md:py-20 text-center">
+    <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-4">🔥 Trending This Week</span>
+    <h1 class="text-3xl md:text-5xl font-black leading-tight tracking-tight">
+      Premium Essentials,<br class="hidden md:inline" /> Delivered Across India
+    </h1>
+    <p class="text-slate-600 mt-4 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+      Handpicked lifestyle products curated for modern Indian homes. Quality you can feel, prices you'll love.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 mt-7">
+      <a href="#products" class="bg-slate-900 hover:bg-emerald-600 text-white px-7 py-3 rounded-full font-bold text-sm md:text-base transition shadow-lg shadow-slate-900/10">
+        Shop Trending →
+      </a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-7 text-xs md:text-sm text-slate-600 font-medium">
+      <span class="flex items-center gap-1.5"><span class="text-emerald-600">✓</span> 7-Day Replacement</span>
+      <span class="flex items-center gap-1.5"><span class="text-emerald-600">⚡</span> Fast Dispatch</span>
+      <span class="flex items-center gap-1.5"><span class="text-emerald-600">🔒</span> Secure UPI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRODUCTS ══════════ -->
+<section id="products" class="max-w-7xl mx-auto px-3 md:px-4 py-10 md:py-14">
+  <div class="flex items-end justify-between flex-wrap gap-3 mb-5">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-black tracking-tight">Shop All Products</h2>
+      <p class="text-sm text-slate-500 mt-1" id="productCount">Loading products…</p>
+    </div>
+  </div>
+  
+  <!-- Filters & Sort Wrapper -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+    <div id="categoryFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mb-1 flex-1 items-center"></div>
+    <div class="shrink-0 relative self-end sm:self-auto" id="sortDropdownContainer">
+      <!-- Populated by JS to keep HTML clean -->
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5"></div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="bg-slate-900 text-slate-300 mt-10">
+  <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8">
+    <div>
+      <p class="text-white text-xl font-black mb-3">Urja<span class="text-emerald-400">.</span></p>
+      <p class="text-sm text-slate-400 leading-relaxed">Premium lifestyle essentials, curated for modern India. Quality-tested, delivery-guaranteed.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-2 text-sm">Contact</h4>
+      <ul class="space-y-1.5 text-sm">
+        <li>📱 WhatsApp: <a href="https://wa.me/919876543210" class="hover:text-emerald-400 transition">+91 98765 43210</a></li>
+        <li>📧 Email: hello@urjaliving.com</li>
+        <li>📍 Mumbai, India</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-bold mb-2 text-sm">Support</h4>
+      <ul class="space-y-1.5 text-sm text-slate-400">
+        <li>7-day replacement on damaged items</li>
+        <li>Pan-India shipping in 3–5 days</li>
+        <li>Extra ₹50 off on UPI prepaid orders</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-800 text-center py-4 text-xs text-slate-500">© <span id="year"></span> Urja Living. Made with ♥ in India.</div>
+</footer>
+
+<!-- ══════════ PRODUCT DETAIL MODAL ══════════ -->
+<div id="productModal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeProductModal()"></div>
+  <div class="absolute inset-0 flex items-end md:items-center justify-center md:p-4 overflow-y-auto">
+    <div class="bg-white w-full md:max-w-3xl md:rounded-3xl max-h-[92vh] overflow-y-auto relative anim-fade-up">
+      <button onclick="closeProductModal()" class="absolute top-3 right-3 z-10 bg-white/95 hover:bg-slate-100 w-9 h-9 rounded-full flex items-center justify-center shadow">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CART DRAWER ══════════ -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeCart()"></div>
+  <div class="absolute top-0 right-0 h-full w-full md:max-w-md bg-white shadow-2xl flex flex-col anim-fade-up">
+    <div class="flex items-center justify-between p-4 border-b border-slate-200">
+      <h2 class="text-lg font-bold" id="cartDrawerTitle">Your Cart</h2>
+      <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Cart view -->
+    <div id="cartView" class="flex-1 flex flex-col overflow-hidden">
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      
+      <!-- Coupon section -->
+      <div id="couponSection" class="px-4 pb-2 pt-2 border-t border-slate-100 hidden">
+        <div id="couponApplied" class="hidden bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-1.5 text-emerald-700 font-semibold text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="appliedCodeText"></span> Applied
+          </div>
+          <button onclick="removeCoupon()" class="text-xs text-rose-500 font-semibold hover:underline">Remove</button>
+        </div>
+        <div id="couponInputWrap" class="flex gap-2">
+          <input id="couponInput" type="text" placeholder="Try FIRST10 or UPI50" class="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button onclick="applyCoupon()" class="bg-slate-900 text-white text-sm font-semibold px-4 py-1.5 rounded-lg hover:bg-slate-800 transition">Apply</button>
+        </div>
+      </div>
+
+      <div id="cartFooter" class="border-t border-slate-200 p-4 space-y-2"></div>
+    </div>
+
+    <!-- Checkout view -->
+    <div id="checkoutView" class="hidden flex-1 flex flex-col overflow-hidden">
+      <div class="flex-1 overflow-y-auto p-4 space-y-4">
+        <div id="checkoutSummary" class="bg-slate-50 rounded-xl p-3 text-sm"></div>
+        <div id="checkoutError" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs px-3 py-2 rounded-lg"></div>
+        
+        <!-- Shipping Details -->
+        <div>
+          <h3 class="font-bold text-slate-900 mb-2 text-sm">Delivery Details</h3>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+              <input id="shipName" type="text" placeholder="e.g. Priya Sharma"
+                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Phone</label>
+              <div class="flex">
+                <span class="inline-flex items-center px-3 border border-r-0 border-slate-300 rounded-l-xl bg-slate-50 text-sm font-semibold text-slate-600">+91</span>
+                <input id="shipPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210"
+                  class="flex-1 border border-slate-300 rounded-r-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Full Delivery Address</label>
+              <textarea id="shipAddress" rows="2" placeholder="House / Flat no, Street, Landmark, Area, City"
+                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Pincode</label>
+              <input id="shipPincode" type="text" inputmode="numeric" maxlength="6" placeholder="400001"
+                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Toggle -->
+        <div>
+          <h3 class="font-bold text-slate-900 mb-2 text-sm">Payment Method</h3>
+          <div class="flex gap-2">
+            <button onclick="setPaymentMethod('whatsapp')" id="btnPayWa" class="flex-1 border-2 rounded-xl p-2 text-sm font-semibold transition bg-slate-900 text-white border-slate-900">
+              WhatsApp Confirm
+            </button>
+            <button onclick="setPaymentMethod('upi')" id="btnPayUpi" class="flex-1 border-2 rounded-xl p-2 text-sm font-semibold transition border-slate-200 text-slate-600 hover:border-slate-300">
+              Pay via UPI
+            </button>
+          </div>
+        </div>
+
+        <!-- UPI QR Section -->
+        <div id="upiSection" class="hidden bg-white border border-slate-200 rounded-xl p-4 text-center">
+          <p class="text-xs font-semibold text-slate-500 mb-2">Scan to pay ₹<span id="qrAmountText">0</span></p>
+          <img id="upiQRImage" src="" alt="UPI QR Code" class="w-40 h-40 mx-auto rounded-lg shadow-sm border border-slate-100" />
+          <p class="text-[11px] text-slate-500 mt-2 font-mono bg-slate-50 py-1 rounded">${STORE_CONFIG.upiId}</p>
+          <a id="upiDeepLink" href="#" class="inline-block mt-3 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-full text-sm transition">
+            Open UPI App →
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-200 p-4 space-y-2 bg-white shrink-0">
+        <button onclick="submitOrder()" id="submitOrderBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-full text-sm transition">
+          Confirm Order on WhatsApp →
+        </button>
+        <button onclick="backToCart()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-full text-sm transition">
+          ← Back to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ORDER CONFIRMATION MODAL ══════════ -->
+<div id="confirmationModal" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center anim-fade-up shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2 class="text-2xl font-black text-slate-900 mb-1">Order Placed!</h2>
+      <p class="text-sm text-slate-500 mb-4">Your order has been successfully saved.</p>
+      
+      <div class="bg-slate-50 rounded-xl p-3 mb-5 border border-slate-200">
+        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wide">Order ID</p>
+        <p id="confirmOrderId" class="text-xl font-black text-slate-900 tracking-wider">URJ-0000</p>
+      </div>
+
+      <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-full text-sm transition mb-2 flex items-center justify-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Send to WhatsApp
+      </button>
+      <button onclick="closeConfirmation()" class="w-full bg-white border border-slate-300 text-slate-700 font-semibold py-2.5 rounded-full text-sm transition hover:bg-slate-50">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MY ORDERS MODAL ══════════ -->
+<div id="ordersModal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeOrdersModal()"></div>
+  <div class="absolute inset-0 flex items-end md:items-center justify-center md:p-4 overflow-y-auto">
+    <div class="bg-white w-full md:max-w-lg md:rounded-3xl max-h-[85vh] flex flex-col relative anim-fade-up">
+      <div class="flex items-center justify-between p-4 border-b border-slate-200 shrink-0">
+        <h2 class="text-lg font-bold">My Orders</h2>
+        <button onclick="closeOrdersModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="ordersList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-2xl z-[100] transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"></div>
+
+<script>
+/* ══════════════════════════════════════════════
+   STORE CONFIG — EDIT THESE WITH YOUR DETAILS
+   ══════════════════════════════════════════════ */
+const STORE_CONFIG = {
+  whatsappNumber: "919876543210",   // WhatsApp number with 91 country code
+  upiId: "urjaliving@upi",          // Your UPI ID
+  storeName: "Urja Living"
+};
+
+const INR_RATE = 85;
+let allProducts = [];
+let filteredProducts = [];
+let cart = [];
+let orders = [];
+let currentCategory = "All";
+let currentSearch = "";
+let appliedCoupon = null; // 'FIRST10' or 'UPI50'
+let currentPaymentMethod = 'whathatsapp'; // default
+let lastSubmittedOrder = null;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Load from localStorage */
+try {
+  const savedCart = localStorage.getItem("urja_cart_v2");
+  if (savedCart) cart = JSON.parse(savedCart) || [];
+  const savedOrders = localStorage.getItem("urja_orders");
+  if (savedOrders) orders = JSON.parse(savedOrders) || [];
+} catch (e) { cart = []; orders = []; }
+
+/* ══════════ HELPERS ══════════ */
+function saveCart() { try { localStorage.setItem("urja_cart_v2", JSON.stringify(cart)); } catch(e){} }
+function saveOrders() { try { localStorage.setItem("urja_orders", JSON.stringify(orders)); } catch(e){} }
+function formatINR(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+function getProduct(id) { return allProducts.find(p => p.id === id); }
+function cartCount() { return cart.reduce((s,i) => s + i.qty, 0); }
+function cartSubtotal() { return cart.reduce((s,i) => { const p = getProduct(i.id); return s + (p ? p.price * i.qty : 0); }, 0); }
+function calculateDiscount(subtotal) {
+  if (appliedCoupon === 'FIRST10') return Math.round(subtotal * 0.10);
+  if (appliedCoupon === 'UPI50') return Math.min(50, subtotal);
+  return 0;
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("opacity-0", "translate-y-4");
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.add("opacity-0", "translate-y-4"), 2200);
+}
+
+function updateCartBadge() {
+  const b = document.getElementById("cartCount");
+  const c = cartCount();
+  if (c > 0) { b.textContent = c; b.classList.remove("hidden"); }
+  else b.classList.add("hidden");
+}
+
+/* ══════════ SKELETON ══════════ */
+function renderSkeleton() {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = Array.from({ length: 8 }).map(() => `
+    <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden">
+      <div class="aspect-square skeleton"></div>
+      <div class="p-3 space-y-2">
+        <div class="h-2.5 w-1/3 skeleton rounded-full"></div>
+        <div class="h-3.5 w-full skeleton rounded-full"></div>
+        <div class="h-3.5 w-2/3 skeleton rounded-full"></div>
+        <div class="h-8 w-full skeleton rounded-full mt-2"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ══════════ FETCH PRODUCTS ══════════ */
+async function loadProducts() {
+  renderSkeleton();
+  document.getElementById("productCount").textContent = "Loading products…";
+  try {
+    const urls = [
+      "https://dummyjson.com/products/category/home-decoration",
+      "https://dummyjson.com/products/category/kitchen-accessories",
+      "https://dummyjson.com/products/category/fragrances",
+      "https://dummyjson.com/products/category/mobile-accessories"
+    ];
+    
+    const responses = await Promise.all(urls.map(url => fetch(url)));
+    const dataArrays = await Promise.all(responses.map(res => res.json()));
+    
+    let combined = dataArrays.flatMap(data => data.products || []);
+    const uniqueProducts = Array.from(new Map(combined.map(p => [p.id, p])).values());
+    
+    allProducts = uniqueProducts.map(transformProduct);
+    renderCategories();
+    renderProducts();
+    document.getElementById("productCount").textContent = `${allProducts.length} products available · Prices in INR`;
+    
+    // Store original order for sorting
+    window.originalOrder = allProducts.map(p => p.id);
+    buildSortUI(); // Build sort UI now that products are loaded
+    
+  } catch (err) {
+    document.getElementById("productCount").textContent = "Could not load products";
+    document.getElementById("productGrid").innerHTML =
+      `<div class="col-span-full text-center py-16 text-slate-500">Failed to load products. Check your connection and reload.</div>`;
+  }
+}
+
+function transformProduct(p) {
+  const priceINR = Math.round(p.price * INR_RATE);
+  const originalDiscount = p.discountPercentage || 0;
+  const discountPct = originalDiscount > 0 ? Math.round(originalDiscount) : 0;
+  const oldPrice = discountPct > 0 ? Math.round(priceINR / (1 - discountPct / 100)) : priceINR;
+  
+  const category = (p.category || "Misc")
+    .split("-")
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+    
+  return {
+    id: p.id,
+    title: p.title,
+    category,
+    rawCategory: p.category,
+    description: p.description,
+    image: (p.images && p.images[0]) || p.thumbnail,
+    images: p.images || [p.thumbnail],
+    rating: p.rating || 4.5,
+    price: priceINR,
+    oldPrice,
+    discount: discountPct
+  };
+}
+
+/* ══════════ CATEGORIES & SORT ══════════ */
+function renderCategories() {
+  const cats = ["All", ...Array.from(new Set(allProducts.map(p => p.category)))];
+  document.getElementById("categoryFilters").innerHTML = cats.map(c => `
+    <button onclick="filterCategory('${c.replace(/'/g, "\\'")}')"
+      class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition ${c === currentCategory ? 'bg-slate-900 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+      ${c}
+    </button>
+  `).join("");
+}
+
+function filterCategory(c) { currentCategory = c; renderCategories(); renderProducts(); }
+function onSearch(v) { currentSearch = v.toLowerCase().trim(); renderProducts(); }
+
+function buildSortUI() {
+  const container = document.getElementById("sortDropdownContainer");
+  if (!container) return;
+  container.innerHTML = `
+    <select id="sortSelect" onchange="applySort(this.value)" aria-label="Sort products"
+      class="appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-full pl-4 pr-9 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer transition">
+      <option value="featured">Sort by: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+    </select>
+    <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>`;
+  // Need to wrap the select in relative div for the chevron
+  container.className = "shrink-0 relative self-end sm:self-auto";
+}
+
+function applySort(val) {
+  if (val === "price-asc") allProducts.sort((a, b) => a.price - b.price);
+  else if (val === "price-desc") allProducts.sort((a, b) => b.price - a.price);
+  else if (val === "rating") allProducts.sort((a, b) => b.rating - a.rating);
+  else if (window.originalOrder) allProducts.sort((a, b) => window.originalOrder.indexOf(a.id) - window.originalOrder.indexOf(b.id));
+  renderProducts();
+}
+
+/* ══════════ PRODUCT GRID ══════════ */
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  filteredProducts = allProducts.filter(p => {
+    const matchCat = currentCategory === "All" || p.category === currentCategory;
+    const matchSearch = !currentSearch || p.title.toLowerCase().includes(currentSearch) || p.category.toLowerCase().includes(currentSearch);
+    return matchCat && matchSearch;
+  });
+  if (filteredProducts.length === 0) {
+    grid.innerHTML = `<div class="col-span-full text-center py-16 text-slate-500">No products found. Try a different search.</div>`;
+    return;
+  }
+  grid.innerHTML = filteredProducts.map(p => `
+    <div class="bg-white rounded-2xl border border-slate-100 hover:shadow-xl transition-shadow overflow-hidden group flex flex-col">
+      <div class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+        <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        ${p.discount > 0 ? `<span class="absolute top-2 left-2 bg-rose-500 text-white text-[10px] md:text-xs font-bold px-2 py-1 rounded-full shadow">-${p.discount}%</span>` : ''}
+      </div>
+      <div class="p-3 flex flex-col flex-1">
+        <p class="text-[10px] md:text-xs text-emerald-600 font-semibold uppercase tracking-wide mb-1 line-clamp-1">${p.category}</p>
+        <h3 class="text-sm font-bold text-slate-900 line-clamp-2 leading-snug">${p.title}</h3>
+        <div class="flex items-center gap-1 text-xs text-slate-500 mt-1"><span class="text-amber-500">★</span>${p.rating.toFixed(1)}</div>
+        <div class="flex items-baseline gap-1.5 mt-2 flex-wrap">
+          <span class="font-bold text-slate-900 text-sm md:text-base">${formatINR(p.price)}</span>
+          ${p.discount > 0 ? `<span class="text-[11px] text-slate-400 line-through">${formatINR(p.oldPrice)}</span>` : ''}
+        </div>
+        <button onclick="addToCart(${p.id})" class="w-full mt-3 bg-slate-900 hover:bg-emerald-600 text-white text-xs md:text-sm font-bold py-2 rounded-full transition">Add to Cart</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ══════════ PRODUCT MODAL ══════════ */
+function openProductModal(id) {
+  const p = getProduct(id);
+  if (!p) return;
+  document.getElementById("modalContent").innerHTML = `
+    <div class="grid md:grid-cols-2 gap-5 p-4 md:p-6">
+      <div class="aspect-square bg-slate-100 rounded-2xl overflow-hidden">
+        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
+      </div>
+      <div>
+        <div class="flex flex-wrap gap-2 mb-2">
+          <span class="text-xs bg-emerald-100 text-emerald-700 font-semibold px-2 py-1 rounded-full">${p.category}</span>
+          ${p.discount > 0 ? `<span class="text-xs bg-rose-100 text-rose-700 font-semibold px-2 py-1 rounded-full">-${p.discount}% OFF</span>` : ''}
+        </div>
+        <h2 class="text-xl md:text-2xl font-black leading-tight">${p.title}</h2>
+        <div class="flex items-center gap-2 mt-2 text-sm">
+          <span class="text-amber-500">★ ${p.rating.toFixed(1)}</span>
+          ${p.discount > 0 ? `<span class="text-slate-500">· ${p.discount}% off</span>` : ''}
+        </div>
+        <div class="flex items-baseline gap-3 mt-3">
+          <span class="text-2xl font-black">${formatINR(p.price)}</span>
+          ${p.discount > 0 ? `<span class="text-slate-400 line-through">${formatINR(p.oldPrice)}</span>` : ''}
+        </div>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">${p.description || ""}</p>
+        <button onclick="addToCart(${p.id}, true)" class="w-full mt-5 bg-slate-900 hover:bg-emerald-600 text-white font-bold py-3 rounded-full transition">Add to Cart</button>
+        <div class="mt-4 flex flex-wrap gap-3 text-xs text-slate-600 font-medium">
+          <span class="flex items-center gap-1"><span class="text-emerald-600">✓</span> 7-Day Replacement</span>
+          <span class="flex items-center gap-1"><span class="text-emerald-600">⚡</span> Fast Dispatch</span>
+          <span class="flex items-center gap-1"><span class="text-emerald-600">🔒</span> Secure UPI</span>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("productModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+function closeProductModal() {
+  document.getElementById("productModal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+/* ══════════ CART & COUPONS ══════════ */
+function addToCart(id, openDrawer) {
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ id, qty: 1 });
+  saveCart();
+  updateCartBadge();
+  showToast("Added to cart ✓");
+  if (openDrawer) { closeProductModal(); openCart(); }
+}
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+  updateCartBadge();
+  renderCart();
+}
+function updateQty(id, d) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  saveCart();
+  updateCartBadge();
+  renderCart();
+}
+function openCart() {
+  document.getElementById("cartView").classList.remove("hidden");
+  document.getElementById("checkoutView").classList.add("hidden");
+  document.getElementById("cartDrawerTitle").textContent = "Your Cart";
+  renderCart();
+  document.getElementById("cartDrawer").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+function closeCart() {
+  document.getElementById("cartDrawer").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+function applyCoupon() {
+  const input = document.getElementById("couponInput").value.toUpperCase().trim();
+  if (!input) return;
+  if (input === 'FIRST10' || input === 'UPI50') {
+    appliedCoupon = input;
+    document.getElementById("couponInput").value = "";
+    renderCart();
+    showToast(`Coupon ${input} applied!`);
+  } else {
+    showToast("Invalid coupon code");
+  }
+}
+function removeCoupon() {
+  appliedCoupon = null;
+  renderCart();
+}
+
+function renderCart() {
+  const items = document.getElementById("cartItems");
+  const footer = document.getElementById("cartFooter");
+  const couponSection = document.getElementById("couponSection");
+
+  if (cart.length === 0) {
+    items.innerHTML = `
+      <div class="text-center py-16 text-slate-500">
+        <div class="text-5xl mb-3">🛒</div>
+        <p class="font-semibold text-slate-700">Your cart is empty</p>
+        <p class="text-sm mt-1">Start adding your favorite products!</p>
+      </div>`;
+    footer.innerHTML = "";
+    couponSection.classList.add("hidden");
+    return;
+  }
+
+  couponSection.classList.remove("hidden");
+  
+  // Update Coupon UI
+  if (appliedCoupon) {
+    document.getElementById("couponApplied").classList.remove("hidden");
+    document.getElementById("couponInputWrap").classList.add("hidden");
+    document.getElementById("appliedCodeText").textContent = appliedCoupon;
+  } else {
+    document.getElementById("couponApplied").classList.add("hidden");
+    document.getElementById("couponInputWrap").classList.remove("hidden");
+  }
+
+  items.innerHTML = cart.map(item => {
+    const p = getProduct(item.id);
+    if (!p) return "";
+    return `
+      <div class="flex gap-3 bg-slate-50 rounded-xl p-3">
+        <img src="${p.image}" alt="" class="w-20 h-20 rounded-lg object-cover shrink-0" />
+        <div class="flex-1 min-w-0">
+          <div class="flex justify-between gap-2">
+            <p class="font-semibold text-sm line-clamp-1">${p.title}</p>
+            <button onclick="removeFromCart(${p.id})" class="text-slate-400 hover:text-rose-500 shrink-0" aria-label="Remove">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">${formatINR(p.price)} each</p>
+          <div class="flex items-center justify-between mt-2">
+            <div class="inline-flex items-center border border-slate-200 rounded-full bg-white">
+              <button onclick="updateQty(${p.id}, -1)" class="w-7 h-7 flex items-center justify-center font-bold hover:bg-slate-100 rounded-l-full">−</button>
+              <span class="w-7 text-center text-sm font-bold">${item.qty}</span>
+              <button onclick="updateQty(${p.id}, 1)" class="w-7 h-7 flex items-center justify-center font-bold hover:bg-slate-100 rounded-r-full">+</button>
+            </div>
+            <p class="font-bold text-sm">${formatINR(p.price * item.qty)}</p>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+
+  const sub = cartSubtotal();
+  const discount = calculateDiscount(sub);
+  const total = Math.max(0, sub - discount);
+
+  footer.innerHTML = `
+    <div class="flex justify-between text-sm"><span class="text-slate-600">Subtotal</span><span class="font-bold">${formatINR(sub)}</span></div>
+    ${discount > 0 ? `<div class="flex justify-between text-sm text-emerald-600"><span>Coupon Discount</span><span class="font-bold">-${formatINR(discount)}</span></div>` : ''}
+    <div class="flex justify-between text-sm"><span class="text-slate-600">Shipping</span><span class="font-semibold text-emerald-600">FREE</span></div>
+    <div class="flex justify-between items-center pt-2 border-t border-slate-200 mt-2">
+      <span class="font-bold">Total</span><span class="font-black text-lg">${formatINR(total)}</span>
+    </div>
+    <button onclick="openCheckoutForm()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-full transition mt-2">
+      Proceed to Checkout →
+    </button>
+  `;
+}
+
+/* ══════════ CHECKOUT & PAYMENT ══════════ */
+function openCheckoutForm() {
+  if (cart.length === 0) return;
+  renderCheckoutSummary();
+  document.getElementById("cartView").classList.add("hidden");
+  document.getElementById("checkoutView").classList.remove("hidden");
+  document.getElementById("cartDrawerTitle").textContent = "Checkout";
+  document.getElementById("checkoutError").classList.add("hidden");
+  
+  // Default payment method
+  setPaymentMethod('whatsapp');
+}
+function backToCart() {
+  document.getElementById("checkoutView").classList.add("hidden");
+  document.getElementById("cartView").classList.remove("hidden");
+  document.getElementById("cartDrawerTitle").textContent = "Your Cart";
+}
+
+function renderCheckoutSummary() {
+  const sub = cartSubtotal();
+  const discount = calculateDiscount(sub);
+  const total = Math.max(0, sub - discount);
+
+  document.getElementById("checkoutSummary").innerHTML = `
+    <p class="font-bold text-slate-900 mb-2">Order Summary</p>
+    ${cart.map(i => {
+      const p = getProduct(i.id);
+      if (!p) return "";
+      return `<div class="flex justify-between gap-2 text-xs py-0.5">
+        <span class="text-slate-600 line-clamp-1">${p.title} × ${i.qty}</span>
+        <span class="font-semibold shrink-0">${formatINR(p.price * i.qty)}</span>
+      </div>`;
+    }).join("")}
+    ${discount > 0 ? `<div class="flex justify-between text-xs text-emerald-600 py-0.5 border-t border-slate-200 mt-1 pt-1"><span>Coupon (${appliedCoupon})</span><span class="font-bold">-${formatINR(discount)}</span></div>` : ''}
+    <div class="flex justify-between pt-2 mt-2 border-t border-slate-200 font-black text-sm">
+      <span>Total</span><span>${formatINR(total)}</span>
+    </div>
+  `;
+  document.getElementById("qrAmountText").textContent = formatINR(total).replace('₹', '');
+}
+
+function setPaymentMethod(method) {
+  currentPaymentMethod = method;
+  const btnWa = document.getElementById("btnPayWa");
+  const btnUpi = document.getElementById("btnPayUpi");
+  const upiSection = document.getElementById("upiSection");
+  const submitBtn = document.getElementById("submitOrderBtn");
+
+  if (method === 'upi') {
+    btnUpi.className = "flex-1 border-2 rounded-xl p-2 text-sm font-semibold transition bg-slate-900 text-white border-slate-900";
+    btnWa.className = "flex-1 border-2 rounded-xl p-2 text-sm font-semibold transition border-slate-200 text-slate-600 hover:border-slate-300";
+    upiSection.classList.remove("hidden");
+    
+    // Generate QR
+    const sub = cartSubtotal();
+    const discount = calculateDiscount(sub);
+    const total = Math.max(1, sub - discount); // Minimum 1 Rs for QR
+    const upiUrl = `upi://pay?pa=${STORE_CONFIG.upiId}&pn=UrjaLiving&am=${total}&cu=INR`;
+    
+    document.getElementById("upiQRImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+    document.getElementById("upiDeepLink").href = upiUrl;
+    
+    submitBtn.textContent = "I've Paid — Confirm Order →";
+  } else {
+    btnWa.className = "flex-1 border-2 rounded-xl p-2 text-sm font-semibold transition bg-slate-900 text-white border-slate-900";
+    btnUpi.className = "flex-1 border-2 rounded-xl p-2 text-sm font-semibold transition border-slate-200 text-slate-600 hover:border-slate-300";
+    upiSection.classList.add("hidden");
+    
+    submitBtn.textContent = "Confirm Order on WhatsApp →";
+  }
+}
+
+function submitOrder() {
+  const name = document.getElementById("shipName").value.trim();
+  const phone = document.getElementById("shipPhone").value.trim();
+  const address = document.getElementById("shipAddress").value.trim();
+  const pincode = document.getElementById("shipPincode").value.trim();
+  const errEl = document.getElementById("checkoutError");
+
+  const fail = (msg) => {
+    errEl.textContent = "⚠ " + msg;
+    errEl.classList.remove("hidden");
+    errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  errEl.classList.add("hidden");
+
+  if (!name || name.length < 2) return fail("Please enter your full name");
+  if (!/^[6-9]\d{9}$/.test(phone)) return fail("Please enter a valid 10-digit Indian mobile number");
+  if (!address || address.length < 10) return fail("Please enter your complete delivery address");
+  if (!/^\d{6}$/.test(pincode)) return fail("Please enter a valid 6-digit pincode");
+
+  const sub = cartSubtotal();
+  const discount = calculateDiscount(sub);
+  const total = Math.max(0, sub - discount);
+
+  // Generate Order
+  const orderId = 'URJ-' + Math.floor(1000 + Math.random() * 9000);
+  const newOrder = {
+    id: orderId,
+    date: new Date().toISOString(),
+    items: cart.map(i => {
+      const p = getProduct(i.id);
+      return { title: p.title, qty: i.qty, price: p.price };
+    }),
+    subtotal: sub,
+    discount: discount,
+    coupon: appliedCoupon,
+    total: total,
+    customer: { name, phone, address, pincode },
+    paymentMethod: currentPaymentMethod,
+    status: currentPaymentMethod === 'upi' ? 'Payment Pending' : 'Pending Confirmation'
+  };
+
+  orders.unshift(newOrder); // Add to top
+  saveOrders();
+  lastSubmittedOrder = newOrder;
+
+  // Clear Cart
+  cart = [];
+  appliedCoupon = null;
+  saveCart();
+  updateCartBadge();
+  closeCart();
+
+  // Show Confirmation
+  document.getElementById("confirmOrderId").textContent = orderId;
+  document.getElementById("confirmationModal").classList.remove("hidden");
+}
+
+function sendOrderToWhatsApp() {
+  if (!lastSubmittedOrder) return;
+  const o = lastSubmittedOrder;
+  
+  let msg = `🛍️ *New Order — ${STORE_CONFIG.storeName}*\n`;
+  msg += `*Order ID:* ${o.id}\n\n`;
+  
+  msg += `*Items:*\n`;
+  o.items.forEach((item, i) => {
+    msg += `${i + 1}. ${item.title}\n   Qty: ${item.qty} × ${formatINR(item.price)} = ${formatINR(item.price * item.qty)}\n\n`;
+  });
+  
+  msg += `*Subtotal:* ${formatINR(o.subtotal)}\n`;
+  if (o.discount > 0) msg += `*Discount (${o.coupon}):* -${formatINR(o.discount)}\n`;
+  msg += `*Total:* ${formatINR(o.total)}\n\n`;
+  
+  msg += `*Payment Mode:* ${o.paymentMethod === 'upi' ? 'UPI (Paid)' : 'Cash on Delivery'}\n\n`;
+  msg += `*Delivery Details:*\nName: ${o.customer.name}\nPhone: +91 ${o.customer.phone}\nAddress: ${o.customer.address}\nPincode: ${o.customer.pincode}\n\n`;
+  msg += `Please confirm this order. Thank you! 🙏`;
+
+  const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+}
+
+function closeConfirmation() {
+  document.getElementById("confirmationModal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+/* ══════════ MY ORDERS ══════════ */
+function openOrdersModal() {
+  const list = document.getElementById("ordersList");
+  if (orders.length === 0) {
+    list.innerHTML = `
+      <div class="text-center py-12 text-slate-500">
+        <div class="text-5xl mb-3">📦</div>
+        <p class="font-semibold text-slate-700">No past orders</p>
+        <p class="text-sm mt-1">Your order history will appear here.</p>
+      </div>`;
+  } else {
+    list.innerHTML = orders.map(o => `
+      <div class="border border-slate-200 rounded-xl p-4 mb-3">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <p class="font-bold text-slate-900">${o.id}</p>
+            <p class="text-xs text-slate-500">${new Date(o.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit' })}</p>
+          </div>
+          <span class="text-xs font-semibold px-2 py-1 rounded-full ${o.paymentMethod === 'upi' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+            ${o.paymentMethod === 'upi' ? 'UPI Paid' : 'COD'}
+          </span>
+        </div>
+        <div class="text-sm text-slate-600 mb-2">
+          ${o.items.map(i => `${i.qty}x ${i.title}`).join('<br>')}
+        </div>
+        <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+          <p class="font-bold text-sm">Total: ${formatINR(o.total)}</p>
+          <button onclick="resendOrderWhatsApp('${o.id}')" class="text-xs text-emerald-600 hover:text-emerald-700 font-semibold">Resend to WhatsApp</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  document.getElementById("ordersModal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closeOrdersModal() {
+  document.getElementById("ordersModal").classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+function resendOrderWhatsApp(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  lastSubmittedOrder = o;
+  sendOrderToWhatsApp();
+}
+
+/* ══════════ RECENT ORDER TOAST (From previous step) ══════════ */
+const NAMES = ["Rohan","Priya","Arjun","Sneha","Kavya","Aditya","Ananya","Vikram","Meera","Ritika","Ishita","Sanjay","Rahul","Pooja","Karan","Nisha","Amit","Divya","Tanvi","Varun","Neha","Siddharth","Aakash","Shruti"];
+const CITIES = ["Mumbai","Delhi","Bengaluru","Pune","Hyderabad","Chennai","Kolkata","Ahmedabad","Jaipur","Lucknow","Chandigarh","Kochi","Indore","Surat","Nagpur","Bhopal","Patna","Guwahati","Coimbatore","Visakhapatnam"];
+let recentToast = null;
+let recentHideTimer = null;
+let lastProductId = null;
+
+function anyOverlayOpen() {
+  return (!document.getElementById("productModal").classList.contains("hidden") ||
+          !document.getElementById("cartDrawer").classList.contains("hidden") ||
+          !document.getElementById("ordersModal").classList.contains("hidden") ||
+          !document.getElementById("confirmationModal").classList.contains("hidden"));
+}
+
+function hideRecentToast() {
+  clearTimeout(recentHideTimer);
+  if (!recentToast) return;
+  const t = recentToast;
+  recentToast = null;
+  t.classList.add("opacity-0", "-translate-x-6");
+  setTimeout(() => { if (t.parentNode) t.remove(); }, 500);
+}
+
+function showRecentOrder() {
+  if (recentToast || anyOverlayOpen()) return;
+  if (!Array.isArray(allProducts) || allProducts.length === 0) return;
+
+  let pool = allProducts.filter(p => p.id !== lastProductId);
+  if (pool.length === 0) pool = allProducts;
+  const p = pool[Math.floor(Math.random() * pool.length)];
+  lastProductId = p.id;
+
+  const name = NAMES[Math.floor(Math.random() * NAMES.length)];
+  const city = CITIES[Math.floor(Math.random() * CITIES.length)];
+  const mins = Math.floor(Math.random() * 12) + 1;
+  const shortTitle = p.title.length > 40 ? p.title.slice(0, 40) + "…" : p.title;
+
+  recentToast = document.createElement("div");
+  recentToast.className = "fixed bottom-4 left-4 max-w-[290px] bg-white rounded-2xl shadow-2xl border border-slate-100 p-2.5 flex gap-2.5 items-start z-[70] opacity-0 -translate-x-6 transition-all duration-500 ease-out";
+  recentToast.innerHTML = `
+    <img src="${p.image}" alt="" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+    <div class="flex-1 min-w-0 pr-1">
+      <p class="text-[10px] text-emerald-600 font-bold uppercase tracking-wide flex items-center gap-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>Recent Order
+      </p>
+      <p class="text-xs text-slate-800 leading-snug mt-0.5">
+        <span class="font-bold">${name}</span> from ${city} just ordered <span class="font-semibold text-slate-900">${shortTitle}</span>
+      </p>
+      <p class="text-[10px] text-slate-400 mt-0.5">${mins} min${mins === 1 ? "" : "s"} ago</p>
+    </div>
+    <button type="button" aria-label="Dismiss" class="text-slate-400 hover:text-slate-700 shrink-0 p-1 -m-1">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>`;
+
+  recentToast.querySelector("button").addEventListener("click", hideRecentToast);
+  document.body.appendChild(recentToast);
+  requestAnimationFrame(() => { if (recentToast) recentToast.classList.remove("opacity-0", "-translate-x-6"); });
+  recentHideTimer = setTimeout(hideRecentToast, 8500);
+}
+
+setTimeout(() => {
+  showRecentOrder();
+  setInterval(showRecentOrder, 25000);
+}, 12000);
+
+/* ══════════ KEYBOARD & INIT ══════════ */
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (!document.getElementById("productModal").classList.contains("hidden")) closeProductModal();
+    if (!document.getElementById("cartDrawer").classList.contains("hidden")) closeCart();
+    if (!document.getElementById("ordersModal").classList.contains("hidden")) closeOrdersModal();
+  }
+});
+
+updateCartBadge();
+loadProducts();
+</script>
+</body>
+</html>
